@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaShine Car Wash</title>
+
+  <style>
+    :root {
+      --navy: #071827;
+      --navy-soft: #102338;
+      --blue: #0ea5e9;
+      --cyan: #67e8f9;
+      --white: #ffffff;
+      --soft: #f3f8fb;
+      --soft-blue: #e8f6fc;
+      --text: #1f2937;
+      --muted: #64748b;
+      --shadow: 0 22px 60px rgba(7, 24, 39, 0.16);
+      --radius: 28px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--soft);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .page {
+      overflow: hidden;
+    }
+
+    .hero {
+      min-height: 92vh;
+      background:
+        linear-gradient(115deg, rgba(7, 24, 39, 0.9), rgba(7, 24, 39, 0.48)),
+        url("https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=1800&q=80");
+      background-size: cover;
+      background-position: center;
+      color: var(--white);
+      padding: 32px 7vw 70px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+    }
+
+    .logo span {
+      color: var(--cyan);
+    }
+
+    .brand-line {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.76);
+      text-align: right;
+    }
+
+    .hero-content {
+      max-width: 790px;
+      margin-top: 90px;
+    }
+
+    .eyebrow {
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-weight: 700;
+      margin-bottom: 18px;
+      font-size: 0.8rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(3rem, 8vw, 6.8rem);
+      line-height: 0.95;
+      letter-spacing: -0.08em;
+      margin-bottom: 26px;
+    }
+
+    .hero p {
+      max-width: 640px;
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: rgba(255,255,255,0.86);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-top: 58px;
+    }
+
+    .stat {
+      background: rgba(255,255,255,0.13);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 22px;
+      padding: 24px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 2rem;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .stat span {
+      color: rgba(255,255,255,0.74);
+      font-size: 0.9rem;
+    }
+
+    section {
+      padding: 90px 7vw;
+    }
+
+    .section-head {
+      max-width: 780px;
+      margin-bottom: 44px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(2rem, 4vw, 4rem);
+      line-height: 1;
+      letter-spacing: -0.06em;
+      color: var(--navy);
+      margin-bottom: 18px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 1.06rem;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .service-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .service-card img {
+      height: 260px;
+    }
+
+    .service-content {
+      padding: 28px;
+    }
+
+    .service-content h3 {
+      color: var(--navy);
+      font-size: 1.45rem;
+      margin-bottom: 12px;
+    }
+
+    .service-content p {
+      color: var(--muted);
+    }
+
+    .process {
+      background:
+        radial-gradient(circle at top right, rgba(103,232,249,0.18), transparent 35%),
+        var(--navy);
+      color: var(--white);
+    }
+
+    .process .section-head h2 {
+      color: var(--white);
+    }
+
+    .process .section-head p {
+      color: rgba(255,255,255,0.72);
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .step {
+      padding: 30px;
+      border-radius: 24px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.14), rgba(255,255,255,0.06));
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+
+    .step-number {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--cyan);
+      color: var(--navy);
+      font-weight: 800;
+      margin-bottom: 22px;
+    }
+
+    .step h3 {
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+    }
+
+    .step p {
+      color: rgba(255,255,255,0.74);
+      font-size: 0.95rem;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .feature-image {
+      border-radius: var(--radius);
+      overflow: hidden;
+      min-height: 520px;
+      box-shadow: var(--shadow);
+    }
+
+    .feature-image img {
+      height: 100%;
+    }
+
+    .feature-panel {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 42px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .feature-panel h2 {
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      color: var(--navy);
+      line-height: 1;
+      letter-spacing: -0.06em;
+      margin-bottom: 24px;
+    }
+
+    .feature-panel p {
+      color: var(--muted);
+    }
+
+    .feature-list {
+      display: grid;
+      gap: 18px;
+      margin-top: 28px;
+    }
+
+    .feature-item {
+      padding: 20px;
+      border-radius: 18px;
+      background: var(--soft);
+    }
+
+    .feature-item strong {
+      color: var(--navy);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .feature-item span {
+      color: var(--muted);
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .metric {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .metric strong {
+      font-size: 2.6rem;
+      color: var(--blue);
+      display: block;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .metric span {
+      color: var(--muted);
+    }
+
+    .care-band {
+      background:
+        linear-gradient(135deg, rgba(14,165,233,0.16), rgba(103,232,249,0.24)),
+        var(--white);
+      border-radius: var(--radius);
+      padding: 46px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .care-band h2 {
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1;
+      letter-spacing: -0.06em;
+      color: var(--navy);
+      margin-bottom: 18px;
+    }
+
+    .care-band p {
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .care-points {
+      display: grid;
+      gap: 14px;
+    }
+
+    .care-point {
+      background: rgba(255,255,255,0.7);
+      border: 1px solid rgba(14,165,233,0.16);
+      padding: 18px 20px;
+      border-radius: 18px;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .footer {
+      background: #04101d;
+      color: rgba(255,255,255,0.75);
+      padding: 54px 7vw;
+      text-align: center;
+    }
+
+    .footer strong {
+      color: var(--white);
+    }
+
+    @media (max-width: 980px) {
+      .hero-stats,
+      .services,
+      .steps,
+      .metrics {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .feature-grid,
+      .care-band {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        padding: 24px 5vw 46px;
+      }
+
+      .brand {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .brand-line {
+        text-align: left;
+      }
+
+      .hero-content {
+        margin-top: 64px;
+      }
+
+      .hero-stats,
+      .services,
+      .steps,
+      .metrics {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 68px 5vw;
+      }
+
+      .service-card img {
+        height: 220px;
+      }
+
+      .feature-image {
+        min-height: 340px;
+      }
+
+      .feature-panel,
+      .care-band {
+        padding: 30px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+
+    <header class="hero">
+      <div class="brand">
+        <div class="logo">Nova<span>Shine</span> Car Wash</div>
+        <div class="brand-line">Local car care for everyday drivers</div>
+      </div>
+
+      <div>
+        <div class="hero-content">
+          <div class="eyebrow">Clean cars, brighter drives</div>
+          <h1>Fresh shine for the cars people drive every day.</h1>
+          <p>
+            NovaShine Car Wash brings a careful, practical clean to sedans, hatchbacks,
+            compact cars, and family vehicles. From the first rinse to the final finish,
+            every step is designed to leave the car looking brighter, neater, and ready
+            for the road.
+          </p>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat">
+            <strong>4</strong>
+            <span>Key exterior care zones</span>
+          </div>
+          <div class="stat">
+            <strong>8</strong>
+            <span>Finish inspection points</span>
+          </div>
+          <div class="stat">
+            <strong>3</strong>
+            <span>Levels of surface attention</span>
+          </div>
+          <div class="stat">
+            <strong>100%</strong>
+            <span>Focused on everyday vehicles</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section>
+      <div class="section-head">
+        <h2>A better clean for daily commutes, family trips, and weekend errands.</h2>
+        <p>
+          Dust, rain marks, road film, fingerprints, and wheel grime build up quickly
+          on cars used every day. NovaShine focuses on the areas that make the biggest
+          visual difference: paint, glass, wheels, trim, mats, and cabin touch points.
+        </p>
+      </div>
+
+      <div class="services">
+        <article class="service-card">
+          <img src="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=900&q=80" alt="Everyday sedan being washed">
+          <div class="service-content">
+            <h3>Exterior Foam Wash</h3>
+            <p>
+              A generous foam layer helps loosen dust and road residue before rinsing.
+              The result is a cleaner surface with a brighter, more even finish across
+              the body panels and windows.
+            </p>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <img src="https://images.unsplash.com/photo-1489824904134-891ab64532f1?auto=format&fit=crop&w=900&q=80" alt="Standard car interior">
+          <div class="service-content">
+            <h3>Interior Refresh</h3>
+            <p>
+              The cabin receives attention where it matters most: dashboard surfaces,
+              door handles, seats, floor mats, cup holders, vents, and other everyday
+              touch points.
+            </p>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=900&q=80" alt="Family sedan wheel detail">
+          <div class="service-content">
+            <h3>Wheel & Trim Care</h3>
+            <p>
+              Tires, rims, bumpers, mirrors, and lower trim often show dirt first.
+              Targeted cleaning helps restore contrast and gives the whole vehicle a
+              fresher roadside appearance.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="process">
+      <div class="section-head">
+        <h2>A clear wash flow from rinse to finish.</h2>
+        <p>
+          Every car goes through a simple care sequence that removes loose dirt first,
+          cleans the main surfaces next, and finishes with a visual check for shine,
+          clarity, and consistency.
+        </p>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <h3>Pre-Rinse</h3>
+          <p>
+            Loose grit, dust, and surface debris are rinsed away to prepare the vehicle
+            for a safer, smoother wash.
+          </p>
+        </div>
+
+        <div class="step">
+          <div class="step-number">2</div>
+          <h3>Foam Coverage</h3>
+          <p>
+            Foam spreads across the body, glass, mirrors, and panels to soften grime
+            before the main clean.
+          </p>
+        </div>
+
+        <div class="step">
+          <div class="step-number">3</div>
+          <h3>Focused Cleaning</h3>
+          <p>
+            Lower panels, wheels, bumpers, and high-contact areas receive extra care
+            because they collect the most visible dirt.
+          </p>
+        </div>
+
+        <div class="step">
+          <div class="step-number">4</div>
+          <h3>Final Finish</h3>
+          <p>
+            The vehicle is checked for a clean, balanced look across paint, glass,
+            wheels, and trim.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="feature-grid">
+        <div class="feature-image">
+          <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1200&q=80" alt="Compact sedan after cleaning">
+        </div>
+
+        <div class="feature-panel">
+          <h2>Clean where it counts most.</h2>
+          <p>
+            A good wash is not only about shine. It is about removing the everyday
+            buildup that makes a car feel older than it is. NovaShine focuses on the
+            small details that add up to a noticeably cleaner drive.
+          </p>
+
+          <div class="feature-list">
+            <div class="feature-item">
+              <strong>Brighter paint appearance</strong>
+              <span>Foam and rinse stages help reduce dullness caused by dust and road film.</span>
+            </div>
+
+            <div class="feature-item">
+              <strong>Clearer glass and mirrors</strong>
+              <span>Cleaner visibility surfaces help the car look sharper from every angle.</span>
+            </div>
+
+            <div class="feature-item">
+              <strong>Neater cabin surfaces</strong>
+              <span>Interior touch points are refreshed for a cleaner, more comfortable ride.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="care-band">
+        <div>
+          <h2>Practical car care with a fresh, polished feel.</h2>
+          <p>
+            Whether the car has been through rain, dust, traffic, school runs, grocery
+            trips, or weekend parking lots, a clean exterior and refreshed cabin can
+            make every drive feel better.
+          </p>
+        </div>
+
+        <div class="care-points">
+          <div class="care-point">Exterior panels cleaned for a brighter overall look</div>
+          <div class="care-point">Wheels and lower areas treated as high-grime zones</div>
+          <div class="care-point">Interior touch points refreshed for daily comfort</div>
+          <div class="care-point">Final appearance checked for balance and consistency</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Service care snapshot.</h2>
+        <p>
+          NovaShine keeps the experience simple, visual, and easy to understand,
+          with attention placed on the parts of the car people notice most often.
+        </p>
+      </div>
+
+      <div class="metrics">
+        <div class="metric">
+          <strong>95%</strong>
+          <span>Attention on visible exterior areas</span>
+        </div>
+        <div class="metric">
+          <strong>12</strong>
+          <span>Common dirt collection points</span>
+        </div>
+        <div class="metric">
+          <strong>6</strong>
+          <span>Interior comfort zones</span>
+        </div>
+        <div class="metric">
+          <strong>4</strong>
+          <span>Simple care stages</span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>
+        <strong>NovaShine Car Wash</strong> brings a brighter, cleaner finish to the cars
+        people rely on every day.
+      </p>
+    </footer>
+
+  </main>
+</body>
+</html>
